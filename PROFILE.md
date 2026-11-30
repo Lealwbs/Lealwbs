@@ -2,7 +2,7 @@
 
 > Machine-readable plain-text mirror of the live GitHub Profile (`README.md`). Auto-synced by GitHub Actions.
 
-- **Synced:** 29/11/2026
+- **Synced:** 30/11/2026
 - **Taglines:** Information Systems · UFMG | SAP ABAP Consultant · Seidor Brasil | AI Agents, Automation & Systems Engineering
 - **Location:** Contagem / Belo Horizonte, MG, Brazil
 
@@ -31,24 +31,24 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,449
-- **Commits (1y):** 945
-- **Current Streak / Longest Streak:** 13d / 13d
-- **Public Repositories:** 24
+- **All-Time Contributions:** 1,452
+- **Commits (1y):** 944
+- **Current Streak / Longest Streak:** 15d / 15d
+- **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
 - **30d Daily Average:** 9.9
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 296 total, 28 peak (09/11), 25/30 active days
+- **Last 30 Days:** 297 total, 28 peak (09/11), 26/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
-- **Time Buckets:** Morning (06h–12h): 49 (8.5%) | Daytime (12h–18h): 196 (34.0%) | Evening (18h–24h): 266 (46.1%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 180 | Tue: 186 | Wed: 108 | Thu: 204 | Fri: 188 | Sat: 84 | Sun: 35
+- **Time Buckets:** Morning (06h–12h): 49 (8.5%) | Daytime (12h–18h): 196 (33.9%) | Evening (18h–24h): 268 (46.3%) | Night (00h–06h): 66 (11.4%)
+- **Weekday Distribution:** Mon: 181 | Tue: 186 | Wed: 108 | Thu: 204 | Fri: 188 | Sat: 84 | Sun: 37
 
 ## Recently Committed Repositories
+- **mutex** (Rust, 29/11): Implementations of locks, semaphores and mutexes
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
-- **kinorank** (Jupyter Notebook | ★2, 20/11): Recomendacao hibrida com ALS, FAISS, LightGBM e LLM
-- **TP-ES-Urna-Eleitoral** (Java, 19/11): Repositório dedicado à implementação do Trabalho Pr…
+- **kinorank** (Jupyter Notebook | ★2, 20/11): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
 
 ## WakaTime Telemetry
 - **Pace:** All time: 303h 46m | Daily avg: 2h 4m | Best day: 10h 11m (20/11)
@@ -58,7 +58,7 @@
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 125 solved | 52d active (102E · 20M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 126 solved | 53d active (103E · 20M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
