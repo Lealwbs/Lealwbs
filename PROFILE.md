@@ -31,22 +31,22 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,452
-- **Commits (1y):** 944
-- **Current Streak / Longest Streak:** 15d / 15d
+- **All-Time Contributions:** 1,467
+- **Commits (1y):** 959
+- **Current Streak / Longest Streak:** 16d / 16d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 9.9
+- **30d Daily Average:** 10.4
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 297 total, 28 peak (09/11), 26/30 active days
+- **Last 30 Days:** 312 total, 28 peak (09/11), 27/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
-- **Time Buckets:** Morning (06h–12h): 49 (8.5%) | Daytime (12h–18h): 196 (33.9%) | Evening (18h–24h): 268 (46.3%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 181 | Tue: 186 | Wed: 108 | Thu: 204 | Fri: 188 | Sat: 84 | Sun: 37
+- **Time Buckets:** Morning (06h–12h): 49 (8.4%) | Daytime (12h–18h): 196 (33.8%) | Evening (18h–24h): 269 (46.4%) | Night (00h–06h): 66 (11.4%)
+- **Weekday Distribution:** Mon: 183 | Tue: 199 | Wed: 108 | Thu: 204 | Fri: 188 | Sat: 84 | Sun: 37
 
 ## Recently Committed Repositories
-- **mutex** (Rust, 29/11): Implementations of locks, semaphores and mutexes
+- **mutex** (Rust, 30/11): Implementations of locks, semaphores and mutexes
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 - **kinorank** (Jupyter Notebook | ★2, 20/11): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
 
@@ -58,7 +58,7 @@
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 127 solved | 52d active (104E · 20M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 128 solved | 52d active (105E · 20M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
