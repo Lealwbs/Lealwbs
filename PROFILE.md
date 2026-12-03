@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,471
-- **Commits (1y):** 963
-- **Current Streak / Longest Streak:** 17d / 17d
+- **All-Time Contributions:** 1,472
+- **Commits (1y):** 964
+- **Current Streak / Longest Streak:** 18d / 18d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
 - **30d Daily Average:** 10.5
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 315 total, 28 peak (09/11), 27/30 active days
+- **Last 30 Days:** 316 total, 28 peak (09/11), 28/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 49 (8.4%) | Daytime (12h–18h): 196 (33.8%) | Evening (18h–24h): 269 (46.4%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 183 | Tue: 202 | Wed: 109 | Thu: 204 | Fri: 188 | Sat: 84 | Sun: 37
+- **Weekday Distribution:** Mon: 183 | Tue: 202 | Wed: 109 | Thu: 205 | Fri: 188 | Sat: 84 | Sun: 37
 
 ## Recently Committed Repositories
 - **mutex** (Rust, 30/11): Implementations of locks, semaphores and mutexes
@@ -51,14 +51,13 @@
 - **kinorank** (Jupyter Notebook | ★2, 20/11): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 321h 11m | Daily avg: 2h 8m | Best day: 10h 11m (20/11)
-- **Coding Languages:** Python (30h 6m, 27.6%), C (27h 6m, 24.8%), ABAP (17h 57m, 16.4%), JavaScript (17h 8m, 15.7%), TypeScript (8h 29m, 7.8%), Java (3h 6m, 2.8%), Bash (1h 35m, 1.5%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 49.6%), VS Code (62h 59m, 23.2%), Antigravity Desktop (35h 50m, 13.2%), Codex Vscode (12h 8m, 4.5%), Antigravity (10h 48m, 4.0%), Copilot CLI (10h 26m, 3.8%), Eclipse (4h 49m, 1.8%)
+- **Pace:** All time: 327h 11m | Daily avg: 2h 10m | Best day: 10h 11m (20/11)
+- **Coding Languages:** Python (30h 47m, 28.0%), C (27h 6m, 24.6%), ABAP (18h 3m, 16.4%), JavaScript (17h 8m, 15.6%), TypeScript (8h 29m, 7.7%), Java (3h 6m, 2.8%), Bash (1h 35m, 1.4%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 49.6%), VS Code (62h 59m, 23.2%), Antigravity Desktop (35h 50m, 13.2%), Codex Vscode (12h 8m, 4.5%), Antigravity (10h 48m, 4.0%), Copilot CLI (10h 26m, 3.8%), Eclipse (4h 50m, 1.8%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 128 solved | 52d active (104E · 21M · 3H)
-- **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
+- **LeetCode (`@italoleallanasantos`):** 128 solved | 51d active (104E · 21M · 3H)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
