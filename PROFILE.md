@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,555
-- **Commits (1y):** 1,047
-- **Current Streak / Longest Streak:** 18d / 18d
+- **All-Time Contributions:** 1,571
+- **Commits (1y):** 1,063
+- **Current Streak / Longest Streak:** 19d / 19d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 12.5
+- **30d Daily Average:** 13.0
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 374 total, 41 peak (09/11), 27/30 active days
+- **Last 30 Days:** 390 total, 41 peak (09/11), 28/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 49 (8.4%) | Daytime (12h–18h): 196 (33.8%) | Evening (18h–24h): 269 (46.4%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 199 | Tue: 218 | Wed: 115 | Thu: 235 | Fri: 201 | Sat: 86 | Sun: 37
+- **Weekday Distribution:** Mon: 199 | Tue: 218 | Wed: 115 | Thu: 235 | Fri: 217 | Sat: 86 | Sun: 37
 
 ## Recently Committed Repositories
 - **mutex** (Rust, 30/11): Implementations of locks, semaphores and mutexes
@@ -58,7 +58,7 @@
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 128 solved | 51d active (104E · 21M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 128 solved | 50d active (104E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
