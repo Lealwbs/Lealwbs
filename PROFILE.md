@@ -51,9 +51,9 @@
 - **kinorank** (Jupyter Notebook | ★2, 20/11): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 335h 32m | Daily avg: 2h 12m | Best day: 10h 11m (20/11)
-- **Coding Languages:** Python (30h 50m, 28.0%), C (27h 6m, 24.6%), ABAP (18h 9m, 16.5%), JavaScript (17h 8m, 15.5%), TypeScript (8h 29m, 7.7%), Java (3h 6m, 2.8%), HTML (1h 38m, 1.5%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 49.1%), VS Code (62h 59m, 22.9%), Antigravity Desktop (36h 4m, 13.1%), Codex Vscode (13h 41m, 5.0%), Antigravity (11h 9m, 4.1%), Copilot CLI (10h 26m, 3.8%), Eclipse (5h 27m, 2.0%)
+- **Pace:** All time: 345h | Daily avg: 2h 15m | Best day: 10h 11m (20/11)
+- **Coding Languages:** Python (31h 1m, 28.0%), C (27h 6m, 24.5%), ABAP (18h 17m, 16.5%), JavaScript (17h 8m, 15.5%), TypeScript (8h 29m, 7.7%), Java (3h 6m, 2.8%), HTML (1h 51m, 1.7%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 48.8%), VS Code (62h 59m, 22.8%), Antigravity Desktop (36h 10m, 13.1%), Codex Vscode (13h 41m, 5.0%), Antigravity (11h 31m, 4.2%), Copilot CLI (10h 26m, 3.8%), Claude Code (6h 30m, 2.4%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
