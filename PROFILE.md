@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,618
-- **Commits (1y):** 1,101
+- **All-Time Contributions:** 1,623
+- **Commits (1y):** 1,106
 - **Current Streak / Longest Streak:** 23d / 23d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 12.7
+- **30d Daily Average:** 12.9
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 382 total, 41 peak (09/11), 29/30 active days
+- **Last 30 Days:** 387 total, 41 peak (09/11), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 50 (8.6%) | Daytime (12h–18h): 196 (33.7%) | Evening (18h–24h): 269 (46.3%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 205 | Tue: 213 | Wed: 115 | Thu: 245 | Fri: 217 | Sat: 112 | Sun: 38
+- **Weekday Distribution:** Mon: 205 | Tue: 218 | Wed: 115 | Thu: 245 | Fri: 217 | Sat: 112 | Sun: 38
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
@@ -51,9 +51,9 @@
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 360h 12m | Daily avg: 2h 19m | Best day: 10h 11m (20/11)
-- **Coding Languages:** Python (32h 14m, 28.6%), C (27h 6m, 24.1%), ABAP (18h 19m, 16.3%), JavaScript (17h 33m, 15.6%), TypeScript (8h 29m, 7.5%), Java (3h 17m, 2.9%), HTML (1h 51m, 1.6%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 47.7%), VS Code (62h 59m, 22.3%), Antigravity Desktop (36h 49m, 13.0%), Codex Vscode (16h 14m, 5.7%), Antigravity (13h 5m, 4.6%), Copilot CLI (10h 26m, 3.7%), Claude Code (8h 24m, 3.0%)
+- **Pace:** All time: 365h 41m | Daily avg: 2h 21m | Best day: 10h 11m (20/11)
+- **Coding Languages:** Python (32h 50m, 29.0%), C (27h 6m, 23.9%), ABAP (18h 19m, 16.2%), JavaScript (17h 33m, 15.5%), TypeScript (8h 29m, 7.5%), Java (3h 17m, 2.9%), HTML (1h 51m, 1.6%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 47.6%), VS Code (62h 59m, 22.2%), Antigravity Desktop (36h 49m, 13.0%), Codex Vscode (16h 38m, 5.9%), Antigravity (13h 19m, 4.7%), Copilot CLI (10h 26m, 3.7%), Claude Code (8h 24m, 3.0%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
