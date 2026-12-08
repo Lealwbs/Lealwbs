@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,613
-- **Commits (1y):** 1,096
-- **Current Streak / Longest Streak:** 22d / 22d
+- **All-Time Contributions:** 1,618
+- **Commits (1y):** 1,101
+- **Current Streak / Longest Streak:** 22d / 23d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 12.6
+- **30d Daily Average:** 12.7
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 377 total, 41 peak (09/11), 28/30 active days
+- **Last 30 Days:** 382 total, 41 peak (09/11), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 50 (8.6%) | Daytime (12h–18h): 196 (33.7%) | Evening (18h–24h): 269 (46.3%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 201 | Tue: 212 | Wed: 115 | Thu: 245 | Fri: 217 | Sat: 112 | Sun: 38
+- **Weekday Distribution:** Mon: 205 | Tue: 213 | Wed: 115 | Thu: 245 | Fri: 217 | Sat: 112 | Sun: 38
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
@@ -58,7 +58,7 @@
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 131 solved | 52d active (107E · 21M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 132 solved | 53d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
