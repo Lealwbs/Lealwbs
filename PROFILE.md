@@ -33,7 +33,7 @@
 ## GitHub Activity
 - **All-Time Contributions:** 1,659
 - **Commits (1y):** 1,142
-- **Current Streak / Longest Streak:** 24d / 25d
+- **Current Streak / Longest Streak:** 25d / 25d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
 - **30d Daily Average:** 12.7

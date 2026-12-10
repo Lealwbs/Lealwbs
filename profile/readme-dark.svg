@@ -719,7 +719,7 @@
 
   <rect x="26" y="317" width="109" height="42" rx="9" fill="#1e1f20" stroke="#333537"/>
   <text x="35" y="332" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#9aa0a6">Streak · Best</text>
-  <text x="35" y="350" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#e3e3e3">24d <tspan font-size="10.5" font-weight="500" fill="#9aa0a6">· 25d</tspan></text>
+  <text x="35" y="350" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700" fill="#e3e3e3">25d <tspan font-size="10.5" font-weight="500" fill="#9aa0a6">· 25d</tspan></text>
 
   <rect x="26" y="366" width="109" height="42" rx="9" fill="#1e1f20" stroke="#333537"/>
   <text x="35" y="381" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#9aa0a6">PRs · Issues</text>
