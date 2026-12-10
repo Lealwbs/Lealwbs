@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,659
-- **Commits (1y):** 1,142
+- **All-Time Contributions:** 1,669
+- **Commits (1y):** 1,152
 - **Current Streak / Longest Streak:** 25d / 25d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 12.7
+- **30d Daily Average:** 13.0
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 380 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 390 total, 35 peak (01/12), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 50 (8.6%) | Daytime (12h–18h): 196 (33.7%) | Evening (18h–24h): 269 (46.3%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 206 | Tue: 235 | Wed: 132 | Thu: 246 | Fri: 217 | Sat: 112 | Sun: 38
+- **Weekday Distribution:** Mon: 208 | Tue: 235 | Wed: 136 | Thu: 250 | Fri: 217 | Sat: 112 | Sun: 38
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
@@ -51,14 +51,14 @@
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 371h 53m | Daily avg: 2h 22m | Best day: 10h 11m (20/11)
+- **Pace:** All time: 382h 44m | Daily avg: 2h 25m | Best day: 10h 51m (09/12)
 - **Coding Languages:** Python (33h, 29.1%), C (27h 6m, 23.9%), ABAP (18h 22m, 16.2%), JavaScript (17h 33m, 15.5%), TypeScript (8h 29m, 7.5%), Java (3h 17m, 2.9%), HTML (1h 51m, 1.6%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 47.0%), VS Code (62h 59m, 22.0%), Antigravity Desktop (36h 49m, 12.8%), Codex Vscode (18h 43m, 6.5%), Antigravity (13h 19m, 4.6%), Copilot CLI (10h 26m, 3.6%), Claude Code (9h 42m, 3.4%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 46.1%), VS Code (62h 59m, 21.6%), Antigravity Desktop (36h 49m, 12.6%), Codex Vscode (23h 58m, 8.2%), Antigravity (13h 20m, 4.6%), Copilot CLI (10h 26m, 3.6%), Claude Code (9h 56m, 3.4%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 132 solved | 52d active (108E · 21M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 132 solved | 51d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
