@@ -2,7 +2,7 @@
 
 > Machine-readable plain-text mirror of the live GitHub Profile (`README.md`). Auto-synced by GitHub Actions.
 
-- **Synced:** 09/12/2026
+- **Synced:** 10/12/2026
 - **Taglines:** Information Systems · UFMG | SAP ABAP Consultant · Seidor Brasil | AI Agents, Automation & Systems Engineering
 - **Location:** Contagem / Belo Horizonte, MG, Brazil
 
@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,623
-- **Commits (1y):** 1,106
-- **Current Streak / Longest Streak:** 23d / 23d
+- **All-Time Contributions:** 1,659
+- **Commits (1y):** 1,142
+- **Current Streak / Longest Streak:** 24d / 25d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 8 / 25
-- **30d Daily Average:** 11.5
+- **30d Daily Average:** 12.7
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 346 total, 27 peak (19/11), 28/30 active days
+- **Last 30 Days:** 380 total, 35 peak (01/12), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 50 (8.6%) | Daytime (12h–18h): 196 (33.7%) | Evening (18h–24h): 269 (46.3%) | Night (00h–06h): 66 (11.4%)
-- **Weekday Distribution:** Mon: 205 | Tue: 218 | Wed: 115 | Thu: 245 | Fri: 217 | Sat: 112 | Sun: 38
+- **Weekday Distribution:** Mon: 206 | Tue: 235 | Wed: 132 | Thu: 246 | Fri: 217 | Sat: 112 | Sun: 38
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
@@ -58,7 +58,7 @@
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
-- **LeetCode (`@italoleallanasantos`):** 132 solved | 53d active (108E · 21M · 3H)
+- **LeetCode (`@italoleallanasantos`):** 132 solved | 52d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
 - **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
