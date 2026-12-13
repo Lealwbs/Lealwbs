@@ -31,19 +31,19 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,707
-- **Commits (1y):** 1,187
+- **All-Time Contributions:** 1,709
+- **Commits (1y):** 1,188
 - **Current Streak / Longest Streak:** 27d / 28d
 - **Public Repositories:** 25
-- **Pull Requests / Issues:** 73 / 67
+- **Pull Requests / Issues:** 74 / 67
 - **30d Daily Average:** 13.0
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 389 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 390 total, 35 peak (01/12), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
-- **Time Buckets:** Morning (06h–12h): 50 (8.6%) | Daytime (12h–18h): 196 (33.7%) | Evening (18h–24h): 270 (46.4%) | Night (00h–06h): 66 (11.3%)
-- **Weekday Distribution:** Mon: 208 | Tue: 236 | Wed: 134 | Thu: 254 | Fri: 228 | Sat: 133 | Sun: 38
+- **Time Buckets:** Morning (06h–12h): 104 (9.6%) | Daytime (12h–18h): 364 (33.8%) | Evening (18h–24h): 462 (42.9%) | Night (00h–06h): 148 (13.7%)
+- **Weekday Distribution:** Mon: 208 | Tue: 236 | Wed: 134 | Thu: 254 | Fri: 228 | Sat: 134 | Sun: 38
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
