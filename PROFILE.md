@@ -32,18 +32,18 @@
 
 ## GitHub Activity
 - **All-Time Contributions:** 1,709
-- **Commits (1y):** 1,188
-- **Current Streak / Longest Streak:** 27d / 28d
+- **Commits (1y):** 1,190
+- **Current Streak / Longest Streak:** 28d / 28d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 74 / 67
-- **30d Daily Average:** 13.0
+- **30d Daily Average:** 12.7
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 390 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 380 total, 35 peak (01/12), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
 - **Time Buckets:** Morning (06h–12h): 104 (9.6%) | Daytime (12h–18h): 364 (33.8%) | Evening (18h–24h): 462 (42.9%) | Night (00h–06h): 148 (13.7%)
-- **Weekday Distribution:** Mon: 208 | Tue: 236 | Wed: 134 | Thu: 254 | Fri: 228 | Sat: 134 | Sun: 38
+- **Weekday Distribution:** Mon: 208 | Tue: 236 | Wed: 134 | Thu: 254 | Fri: 228 | Sat: 134 | Sun: 42
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
