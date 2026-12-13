@@ -220,7 +220,7 @@ def build_github_query(start_year: int, end_year: int) -> str:
         for y in range(start_year, end_year + 1)
     )
     return f"""
-query($login: String!) {{
+query($login: String!, $userId: ID!) {{
   user(login: $login) {{
     createdAt
     followers {{ totalCount }}
@@ -237,6 +237,23 @@ query($login: String!) {{
             contributionCount
             date
             weekday
+          }}
+        }}
+      }}
+    }}
+    scheduleRepos: repositories(
+      first: 100
+      ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+      orderBy: {{field: PUSHED_AT, direction: DESC}}
+    ) {{
+      nodes {{
+        defaultBranchRef {{
+          target {{
+            ... on Commit {{
+              history(first: 100, author: {{id: $userId}}) {{
+                nodes {{ committedDate }}
+              }}
+            }}
           }}
         }}
       }}
@@ -335,13 +352,13 @@ def fmt_dur(seconds: float) -> str:
 
 def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
     meta = graphql_request(
-        "query($login: String!) { user(login: $login) { createdAt } }",
+        "query($login: String!) { user(login: $login) { id createdAt } }",
         {"login": login},
         token,
     )
     start_year = int(meta["user"]["createdAt"][:4])
     end_year = dt.datetime.now(dt.timezone.utc).year
-    data = graphql_request(build_github_query(start_year, end_year), {"login": login}, token)
+    data = graphql_request(build_github_query(start_year, end_year), {"login": login, "userId": meta["user"]["id"]}, token)
     u = data["user"]
 
     all_days: dict[str, int] = {}
@@ -388,6 +405,23 @@ def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
     lang_sizes: dict[str, dict[str, Any]] = {}
     total_stars = 0
 
+    # Commit schedule: only commits authored by the user (author-filtered, so bot commits
+    # are excluded), across every repo the token can see, including private ones.
+    for r in (u.get("scheduleRepos") or {}).get("nodes", []):
+        ref = r.get("defaultBranchRef")
+        if not ref or not ref.get("target"):
+            continue
+        for c in ref["target"]["history"]["nodes"]:
+            h = dt.datetime.fromisoformat(c["committedDate"].replace("Z", "+00:00")).astimezone(BRT).hour
+            if 6 <= h < 12:
+                buckets["Morning"] += 1
+            elif 12 <= h < 18:
+                buckets["Daytime"] += 1
+            elif 18 <= h < 24:
+                buckets["Evening"] += 1
+            else:
+                buckets["Night"] += 1
+
     for r in u["repositories"]["nodes"]:
         total_stars += int(r.get("stargazerCount") or 0)
         for edge in r["languages"]["edges"]:
@@ -411,16 +445,6 @@ def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
                 msg = (c.get("messageHeadline") or "").lower()
                 if "[skip ci]" not in msg and (latest_user_commit is None or ts_utc > latest_user_commit):
                     latest_user_commit = ts_utc
-                ts_brt = ts_utc.astimezone(BRT)
-                h = ts_brt.hour
-                if 6 <= h < 12:
-                    buckets["Morning"] += 1
-                elif 12 <= h < 18:
-                    buckets["Daytime"] += 1
-                elif 18 <= h < 24:
-                    buckets["Evening"] += 1
-                else:
-                    buckets["Night"] += 1
 
         if r["name"].lower() != login.lower():
             commit_ts = latest_user_commit or latest_any_commit
