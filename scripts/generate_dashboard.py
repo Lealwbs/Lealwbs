@@ -449,7 +449,7 @@ def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
         "avg_30d": total_30d / max(len(last_30), 1),
         "recent_repos": recent_repos,
         "latest_commit_label": latest_commit_label,
-        "synced_date": dt.datetime.now(dt.timezone.utc).strftime("%d/%m/%Y"),
+        "synced_date": dt.datetime.now(BRT).strftime("%d/%m/%Y"),
     }
 
 
