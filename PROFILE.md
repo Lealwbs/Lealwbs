@@ -2,7 +2,7 @@
 
 > Machine-readable plain-text mirror of the live GitHub Profile (`README.md`). Auto-synced by GitHub Actions.
 
-- **Synced:** 16/12/2026
+- **Synced:** 17/12/2026
 - **Taglines:** Information Systems · UFMG | SAP ABAP Consultant · Seidor Brasil | AI Agents, Automation & Systems Engineering
 - **Location:** Contagem / Belo Horizonte, MG, Brazil
 
@@ -33,12 +33,12 @@
 ## GitHub Activity
 - **All-Time Contributions:** 1,735
 - **Commits (1y):** 1,216
-- **Current Streak / Longest Streak:** 30d / 30d
+- **Current Streak / Longest Streak:** 0d / 30d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 85 / 67
-- **30d Daily Average:** 12.6
+- **30d Daily Average:** 12.1
 - **Stars / Followers:** 9 / 27
-- **Last 30 Days:** 377 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 363 total, 35 peak (01/12), 28/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
