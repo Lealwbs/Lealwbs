@@ -36,9 +36,9 @@
 - **Current Streak / Longest Streak:** 3d / 30d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 92 / 67
-- **30d Daily Average:** 12.1
+- **30d Daily Average:** 11.6
 - **Stars / Followers:** 9 / 28
-- **Last 30 Days:** 364 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 348 total, 35 peak (01/12), 28/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
