@@ -2,7 +2,7 @@
 
 > Machine-readable plain-text mirror of the live GitHub Profile (`README.md`). Auto-synced by GitHub Actions.
 
-- **Synced:** 23/12/2026
+- **Synced:** 24/12/2026
 - **Taglines:** Information Systems · UFMG | SAP ABAP Consultant · Seidor Brasil | AI Agents, Automation & Systems Engineering
 - **Location:** Contagem / Belo Horizonte, MG, Brazil
 
@@ -36,9 +36,9 @@
 - **Current Streak / Longest Streak:** 7d / 30d
 - **Public Repositories:** 25
 - **Pull Requests / Issues:** 102 / 67
-- **30d Daily Average:** 10.9
+- **30d Daily Average:** 10.3
 - **Stars / Followers:** 9 / 28
-- **Last 30 Days:** 328 total, 35 peak (01/12), 29/30 active days
+- **Last 30 Days:** 309 total, 35 peak (01/12), 28/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Commit Schedule (BRT / UTC-3)
@@ -60,5 +60,4 @@
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
 - **LeetCode (`@italoleallanasantos`):** 132 solved | 43d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
-- **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
