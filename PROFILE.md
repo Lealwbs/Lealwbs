@@ -31,14 +31,14 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,809
-- **Commits (1y):** 1,290
+- **All-Time Contributions:** 1,812
+- **Commits (1y):** 1,293
 - **Current Streak / Longest Streak:** 41d / 41d
 - **Public Repositories:** 25
 - **Issues / Pull Requests:** 67 / 105
-- **30d Daily Average:** 10.3
+- **30d Daily Average:** 10.4
 - **Stars / Followers:** 9 / 28
-- **Last 30 Days:** 308 total, 35 peak (01/12), 30/30 active days
+- **Last 30 Days:** 311 total, 35 peak (01/12), 30/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
 
 ## Recently Committed Repositories
@@ -56,4 +56,5 @@
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
 - **LeetCode (`@italoleallanasantos`):** 132 solved | 42d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
+- **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
