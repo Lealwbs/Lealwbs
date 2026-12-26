@@ -188,13 +188,13 @@ def pacman_panel(raw: str, theme_name: str, weeks: list[dict[str, Any]]) -> str:
 
 
 def chart_items(langs: list[dict[str, Any]]) -> list[tuple[str, float]]:
-    """Maiores linguagens e o resto em Other, em ordem decrescente. C++ entra se for a próxima da fila."""
+    """Maiores linguagens e o resto em Other, em ordem decrescente e com Other por último. C++ entra se for a próxima da fila."""
     top = MAX_LANGS + int(len(langs) > MAX_LANGS and langs[MAX_LANGS]["name"] == "C++")
-    items = [(l["name"], round(l["coding_pct"], 1)) for l in langs[:top]]
+    items = sorted(((l["name"], round(l["coding_pct"], 1)) for l in langs[:top]), key=lambda it: -it[1])
     other = round(100 - sum(p for _, p in items), 1)
     if other >= 0.1:
         items.append(("Other", other))
-    return sorted(items, key=lambda it: -it[1])
+    return items
 
 
 def lang_colors(items: list[tuple[str, float]], theme_name: str) -> dict[str, str]:
