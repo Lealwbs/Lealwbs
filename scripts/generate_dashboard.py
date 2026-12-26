@@ -1,90 +1,26 @@
 #!/usr/bin/env python3
-"""Generate ONE unified Gemini-themed profile SVG (profile/readme-{dark,light}.svg)
-with rotating Hero pill, Gemini twinkling sparkles, 14x2 full-bleed Tech Stack,
-animated Pac-Man graph, Overview (leadership/networks + NSG), GitHub Activity + Streaks,
-30d Waveform, Commit Schedule, Recent Repos, and filtered WakaTime programming languages."""
+"""Fetch GitHub/WakaTime data and generate profile/hero-*.svg, profile/readme-*.svg,
+PROFILE.md and llms.txt. The drawing itself (stack, Pac-Man, Activity, WakaTime donut) lives in card.py."""
 
 from __future__ import annotations
 
 import datetime as dt
-import html
 import json
-import math
 import os
 import pathlib
-import re
 import subprocess
 import sys
 import urllib.error
 import urllib.request
 from typing import Any
 
+from card import render_card_svg, render_hero_svg
+
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "profile"
-ASSETS_DIR = ROOT / "assets"
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "Lealwbs")
 BRT = dt.timezone(dt.timedelta(hours=-3))
-
-THEMES = {
-    "dark": {
-        "bg": "#131314",
-        "card": "#1e1f20",
-        "border": "#333537",
-        "border_soft": "#282a2c",
-        "text": "#e3e3e3",
-        "subtext": "#c4c7c5",
-        "muted": "#9aa0a6",
-        "faint": "#75787b",
-        "accent": "#8ab4f8",
-        "accent_pill_text": "#a8c7fa",
-        "accent_strong": "#4285f4",
-        "accent_violet": "#9b72cb",
-        "accent_rose": "#d96570",
-        "accent_cyan": "#39c5cf",
-        "accent_soft": "#1a2638",
-        "accent_border": "#8ab4f844",
-        "bar_muted": "#2d2f31",
-        "wave_top": "#4285f4",
-        "wave_bot": "#131314",
-        "dot_ring": "#131314",
-        "glow1": "#4285f4",
-        "glow2": "#9b72cb",
-        "name_start": "#e3e3e3",
-        "name_mid": "#c2d7fa",
-        "name_end": "#a8c7fa",
-    },
-    "light": {
-        "bg": "#f8fafd",
-        "card": "#ffffff",
-        "border": "#dde3ea",
-        "border_soft": "#e8edf3",
-        "text": "#1f1f1f",
-        "subtext": "#444746",
-        "muted": "#5f6368",
-        "faint": "#747775",
-        "accent": "#1a73e8",
-        "accent_pill_text": "#0b57d0",
-        "accent_strong": "#1a73e8",
-        "accent_violet": "#8430ce",
-        "accent_rose": "#d96570",
-        "accent_cyan": "#00838f",
-        "accent_soft": "#e8f0fe",
-        "accent_border": "#1a73e844",
-        "bar_muted": "#e1e5ea",
-        "wave_top": "#1a73e8",
-        "wave_bot": "#f8fafd",
-        "dot_ring": "#f8fafd",
-        "glow1": "#1a73e8",
-        "glow2": "#8430ce",
-        "name_start": "#1f1f1f",
-        "name_mid": "#0b57d0",
-        "name_end": "#1a73e8",
-    },
-}
-
-SANS = "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
-MONO = "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
 
 # Filter WakaTime noise so only true programming / query / systems languages show prominently
 EXCLUDED_WAKA_LANGS = {
@@ -127,27 +63,6 @@ EXCLUDED_WAKA_EDITORS = {
     "safari",
     "brave",
     "opera",
-}
-
-LANG_COLORS: dict[str, str] = {
-    "Python": "#3572A5",
-    "Java": "#b07219",
-    "ABAP": "#E8274B",
-    "TypeScript": "#3178c6",
-    "JavaScript": "#f1e05a",
-    "C": "#6b7280",
-    "C++": "#f34b7d",
-    "HTML": "#e34c26",
-    "CSS": "#663399",
-    "SQL": "#e38c00",
-    "Standard ML": "#dc566d",
-    "Prolog": "#74283c",
-    "Bash": "#89e051",
-    "Shell": "#89e051",
-    "Dart": "#00B4AB",
-    "Assembly": "#6E4C13",
-    "Go": "#00ADD8",
-    "Rust": "#dea584",
 }
 
 EDITOR_COLORS: dict[str, str] = {
@@ -216,11 +131,12 @@ def graphql_request(query: str, variables: dict[str, Any], token: str) -> dict[s
 def build_github_query(start_year: int, end_year: int) -> str:
     year_blocks = "\n".join(
         f'    y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
-        "{ contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } } }"
+        "{ contributionCalendar { totalContributions weeks { contributionDays { contributionCount date } } } "
+        "repositoryContributions(first: 100) { nodes { occurredAt } } }"
         for y in range(start_year, end_year + 1)
     )
     return f"""
-query($login: String!, $userId: ID!) {{
+query($login: String!) {{
   user(login: $login) {{
     createdAt
     followers {{ totalCount }}
@@ -235,25 +151,9 @@ query($login: String!, $userId: ID!) {{
         weeks {{
           contributionDays {{
             contributionCount
+            contributionLevel
             date
             weekday
-          }}
-        }}
-      }}
-    }}
-    scheduleRepos: repositories(
-      first: 100
-      ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
-      orderBy: {{field: PUSHED_AT, direction: DESC}}
-    ) {{
-      nodes {{
-        defaultBranchRef {{
-          target {{
-            ... on Commit {{
-              history(first: 100, author: {{id: $userId}}) {{
-                nodes {{ committedDate }}
-              }}
-            }}
           }}
         }}
       }}
@@ -350,25 +250,46 @@ def fmt_dur(seconds: float) -> str:
     return f"{hrs}h {mins}m"
 
 
+def shift_repo_creations_to_brt(days: dict[str, int], created_at: list[str]) -> dict[str, int]:
+    """Move repository creations from their UTC day to the Brasilia day.
+
+    The API buckets commits, issues and PRs in local time but repository creations in UTC,
+    so a repo created after 21h BRT lands on the next day and can break the streak.
+    """
+    fixed = dict(days)
+    for iso in created_at:
+        ts = dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        utc_day = ts.astimezone(dt.timezone.utc).strftime("%Y-%m-%d")
+        brt_day = ts.astimezone(BRT).strftime("%Y-%m-%d")
+        if utc_day != brt_day and fixed.get(utc_day, 0) > 0 and brt_day in fixed:
+            fixed[utc_day] -= 1
+            fixed[brt_day] += 1
+    return fixed
+
+
 def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
     meta = graphql_request(
-        "query($login: String!) { user(login: $login) { id createdAt } }",
+        "query($login: String!) { user(login: $login) { createdAt } }",
         {"login": login},
         token,
     )
     start_year = int(meta["user"]["createdAt"][:4])
     end_year = dt.datetime.now(dt.timezone.utc).year
-    data = graphql_request(build_github_query(start_year, end_year), {"login": login, "userId": meta["user"]["id"]}, token)
+    data = graphql_request(build_github_query(start_year, end_year), {"login": login}, token)
     u = data["user"]
 
     all_days: dict[str, int] = {}
     all_time_contributions = 0
+    repo_creations: list[str] = []
     for y in range(start_year, end_year + 1):
         cal_y = u[f"y{y}"]["contributionCalendar"]
         all_time_contributions += cal_y["totalContributions"]
+        repo_creations += [n["occurredAt"] for n in u[f"y{y}"]["repositoryContributions"]["nodes"] if n]
         for w in cal_y["weeks"]:
             for d in w["contributionDays"]:
                 all_days[d["date"]] = d["contributionCount"]
+
+    all_days = shift_repo_creations_to_brt(all_days, repo_creations)
 
     dates_sorted = sorted(all_days.keys())
     longest_streak = run = 0
@@ -392,35 +313,16 @@ def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
 
     cc = u["contributionsCollection"]
     cal_1y = cc["contributionCalendar"]
+    for w in cal_1y["weeks"]:
+        for d in w["contributionDays"]:
+            d["contributionCount"] = all_days.get(d["date"], d["contributionCount"])
     days_1y = [d for w in cal_1y["weeks"] for d in w["contributionDays"]]
     days_1y.sort(key=lambda d: d["date"])
     last_30 = days_1y[-30:] if len(days_1y) >= 30 else days_1y
 
-    mon_sun = [0] * 7
-    for d in days_1y:
-        mon_sun[(d.get("weekday", 0) - 1) % 7] += d["contributionCount"]
-
-    buckets = {"Morning": 0, "Daytime": 0, "Evening": 0, "Night": 0}
     repo_commit_map: dict[str, tuple[dt.datetime, dict[str, Any]]] = {}
     lang_sizes: dict[str, dict[str, Any]] = {}
     total_stars = 0
-
-    # Commit schedule: only commits authored by the user (author-filtered, so bot commits
-    # are excluded), across every repo the token can see, including private ones.
-    for r in (u.get("scheduleRepos") or {}).get("nodes", []):
-        ref = r.get("defaultBranchRef")
-        if not ref or not ref.get("target"):
-            continue
-        for c in ref["target"]["history"]["nodes"]:
-            h = dt.datetime.fromisoformat(c["committedDate"].replace("Z", "+00:00")).astimezone(BRT).hour
-            if 6 <= h < 12:
-                buckets["Morning"] += 1
-            elif 12 <= h < 18:
-                buckets["Daytime"] += 1
-            elif 18 <= h < 24:
-                buckets["Evening"] += 1
-            else:
-                buckets["Night"] += 1
 
     for r in u["repositories"]["nodes"]:
         total_stars += int(r.get("stargazerCount") or 0)
@@ -545,8 +447,6 @@ def fetch_github_metrics(login: str, token: str) -> dict[str, Any]:
         "total_30d": total_30d,
         "active_30d": active_30d,
         "avg_30d": total_30d / max(len(last_30), 1),
-        "mon_sun": mon_sun,
-        "buckets": buckets,
         "recent_repos": recent_repos,
         "latest_commit_label": latest_commit_label,
         "synced_date": dt.datetime.now(dt.timezone.utc).strftime("%d/%m/%Y"),
@@ -558,6 +458,15 @@ def fmt_ddmm(iso_date: str) -> str:
     if len(parts) == 3:
         return f"{parts[2][:2]}/{parts[1]}"
     return iso_date
+
+
+def _fetch_waka_stats(slug: str, headers: dict[str, str]) -> dict[str, Any] | None:
+    req = urllib.request.Request(f"https://wakatime.com/api/v1/users/current/stats/{slug}", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8")).get("data", {})
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+        return None
 
 
 def fetch_wakatime_metrics(api_key: str) -> dict[str, Any] | None:
@@ -573,36 +482,30 @@ def fetch_wakatime_metrics(api_key: str) -> dict[str, Any] | None:
     selected: dict[str, Any] | None = None
     range_label = "All time"
     for slug, label in (("all_time", "All time"), ("last_year", "Last year"), ("last_30_days", "Last 30 days"), ("last_7_days", "Last 7 days")):
-        req = urllib.request.Request(f"https://wakatime.com/api/v1/users/current/stats/{slug}", headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.loads(resp.read().decode("utf-8")).get("data", {})
-            if data.get("languages"):
-                selected = data
-                range_label = label
-                break
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
-            continue
+        data = _fetch_waka_stats(slug, headers)
+        if data and data.get("languages"):
+            selected = data
+            range_label = label
+            break
 
     if not selected:
         return None
 
-    daily_avg_sec = float(
-        selected.get("daily_average_including_other_language")
-        or selected.get("daily_average")
-        or 0
-    )
-    daily_avg_text = (
-        selected.get("human_readable_daily_average_including_other_language")
-        or selected.get("human_readable_daily_average")
-        or (fmt_dur(daily_avg_sec) if daily_avg_sec > 0 else "")
-    )
+    # The all-time average is dragged down by the early months, so prefer the last 30 days.
+    recent = _fetch_waka_stats("last_30_days", headers) or {}
+    daily_avg_sec, daily_avg_label = 0.0, ""
+    for stats, label in ((recent, "30d"), (selected, range_label.lower())):
+        daily_avg_sec = float(stats.get("daily_average_including_other_language") or stats.get("daily_average") or 0)
+        daily_avg_label = label
+        if daily_avg_sec > 0:
+            break
     best_day = selected.get("best_day") or {}
     return {
         "range_label": range_label,
+        "total_sec": float(selected.get("total_seconds_including_other_language") or selected.get("total_seconds") or 0),
         "total_text": selected.get("human_readable_total_including_other_language") or selected.get("human_readable_total") or "",
         "timezone": selected.get("timezone") or "America/Sao_Paulo",
-        "daily_avg_text": daily_avg_text,
+        "daily_avg_label": daily_avg_label,
         "daily_avg_sec": daily_avg_sec,
         "best_day": {
             "date": fmt_ddmm(best_day.get("date") or ""),
@@ -861,384 +764,40 @@ PLAT_ICON_PATHS = {
 }
 
 
-CURATED_TECH_STACK = [
-    "C",
-    "C++",
-    "Python",
-    "NumPy",
-    "scikit-learn",
-    "Pandas",
-    "Apache Spark",
-    "PyTorch",
-    "FastAPI",
-    "MySQL",
-    "PostgreSQL",
-    "DuckDB",
-    "Redis",
-    "Amazon Web Services",
-    "Azure",
-    "Docker",
-]
-
-
-def load_tech_stack_inner(theme_name: str, y_pos: int) -> str:
-    p = ASSETS_DIR / f"tech-stack-{theme_name}.svg"
-    raw = p.read_text(encoding="utf-8")
-    inner = re.sub(r"^<svg[^>]*>", "", raw.strip())
-    inner = re.sub(r"</svg>$", "", inner.strip())
-    inner = re.sub(r'id="(i\d+_[^"]+)"', rf'id="ts_{theme_name}_\1"', inner)
-    inner = re.sub(r'url\(#(i\d+_[^)]+)\)', rf'url(#ts_{theme_name}_\1)', inner)
-
-    # Extract each top-level icon <g transform="translate(X, 0|51) scale(...)">...</g> by its <title>
-    parts = re.split(r'(?=<g transform="translate\([^,]+,\s*(?:0|51)\)\s*scale\()', inner.strip())
-    by_title: dict[str, str] = {}
-    for part in parts:
-        m = re.search(r"<title>(.*?)</title>", part)
-        if m:
-            by_title[m.group(1).strip()] = part
-
-    selected = [by_title[name] for name in CURATED_TECH_STACK if name in by_title]
-    selected_groups = []
-    for idx, g in enumerate(selected):
-        x_pos = idx * 50.667
-        g = re.sub(
-            r'^<g transform="translate\([^)]+\)\s*scale\(([^)]+)\)"',
-            rf'<g transform="translate({x_pos:.3f}, 0) scale(\1)"',
-            g,
-            count=1,
-        )
-        selected_groups.append(g)
-
-    return f'<svg x="21.5" y="{y_pos}" width="802" height="42" viewBox="0 0 802 42">{"".join(selected_groups)}</svg>'
-
-
-def apply_log_scale_pacman_colors(inner: str, theme_name: str, weeks_1y: list[dict[str, Any]]) -> str:
-    if not weeks_1y:
-        return inner
-    if theme_name == "dark":
-        palette = ("#0e4429", "#006d32", "#26a641", "#39d353")
-    else:
-        palette = ("#9be9a8", "#40c463", "#30a14e", "#216e39")
-
-    max_c = max(
-        (d["contributionCount"] for w in weeks_1y for d in w.get("contributionDays", [])),
-        default=1,
-    )
-    log_max = math.log1p(max(max_c, 1)) or 1.0
-
-    # Align calendar weeks to the Pac-Man grid columns (most recent 53 weeks)
-    cols = weeks_1y[-53:]
-    col_offset = max(0, 53 - len(cols))
-    cell_color: dict[str, str] = {}
-    for w_idx, week in enumerate(cols):
-        grid_x = w_idx + col_offset
-        for d in week.get("contributionDays", []):
-            cnt = int(d.get("contributionCount") or 0)
-            if cnt <= 0:
-                continue
-            wd = int(d.get("weekday") or 0)
-            ratio = math.log1p(cnt) / log_max
-            lvl = 0 if ratio <= 0.25 else (1 if ratio <= 0.50 else (2 if ratio <= 0.75 else 3))
-            cell_color[f"c-{grid_x}-{wd}"] = palette[lvl]
-
-    if not cell_color:
-        return inner
-
-    pal_re = re.compile("|".join(re.escape(c) for c in palette), re.I)
-
-    def _recolor_cell(m: re.Match[str]) -> str:
-        cid = m.group(1)
-        target = cell_color.get(cid)
-        if not target:
-            return m.group(0)
-        return pal_re.sub(target, m.group(0))
-
-    return re.sub(r'<rect id="(c-\d+-\d+)"[^>]*>.*?</rect>', _recolor_cell, inner, flags=re.S)
-
-
-def load_pacman_inner(theme_name: str, y_pos: int, weeks_1y: list[dict[str, Any]] | None = None) -> str:
+def load_pacman_raw(theme_name: str) -> str:
     fn = "pacman-contribution-graph-dark.svg" if theme_name == "dark" else "pacman-contribution-graph.svg"
-    raw = ""
     url = f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/output/{fn}"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Lealwbs-Unified-Readme"})
         with urllib.request.urlopen(req, timeout=20) as resp:
-            raw = resp.read().decode("utf-8")
+            return resp.read().decode("utf-8")
     except Exception:
         try:
-            raw = subprocess.check_output(["git", "show", f"origin/output:{fn}"], cwd=ROOT, text=True)
+            return subprocess.check_output(["git", "show", f"origin/output:{fn}"], cwd=ROOT, text=True)
         except Exception:
-            raw = ""
-
-    if not raw:
-        return ""
-
-    inner = re.sub(r"^<svg[^>]*>", "", raw.strip())
-    inner = re.sub(r"</svg>$", "", inner.strip())
-    inner = re.sub(r'<rect\s+width="100%"\s+height="100%"[^/]*/>', "", inner, count=1)
-    inner = re.sub(r"<metadata>.*?</metadata>", "", inner, flags=re.S)
-    if weeks_1y:
-        inner = apply_log_scale_pacman_colors(inner, theme_name, weeks_1y)
-    return f'<svg x="22" y="{y_pos}" width="801" height="126" viewBox="0 0 1166 184">{inner}</svg>'
+            return ""
 
 
-def render_pill_bar(x: float, y: float, width: float, ratio: float, accent: str, track: str) -> str:
-    ratio_clamped = max(0.06, min(1.0, ratio))
-    fill_w = width * ratio_clamped
-    return (
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{width:.1f}" height="6.5" rx="3.25" fill="{track}"/>'
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{fill_w:.1f}" height="6.5" rx="3.25" fill="{accent}"/>'
-    )
-
-
-def flowing_grad_def(grad_id: str, theme_name: str, x1: float, x2: float, dur: str = "7s") -> str:
-    if theme_name == "dark":
-        c0, c1, c2, c3 = "#8ab4f8", "#c58af9", "#f28b82", "#39c5cf"
-    else:
-        c0, c1, c2, c3 = "#1a73e8", "#8430ce", "#d96570", "#00838f"
-    shift = (x2 - x1) * 0.45
-    return f"""    <linearGradient id="{grad_id}" gradientUnits="userSpaceOnUse" x1="{x1:.0f}" y1="0" x2="{x2:.0f}" y2="0" spreadMethod="reflect">
-      <stop offset="0%" stop-color="{c0}">
-        <animate attributeName="stop-color" values="{c0};{c1};{c2};{c3};{c0}" dur="{dur}" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" stop-color="{c1}">
-        <animate attributeName="stop-color" values="{c1};{c2};{c3};{c0};{c1}" dur="{dur}" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" stop-color="{c3}">
-        <animate attributeName="stop-color" values="{c3};{c0};{c1};{c2};{c3}" dur="{dur}" repeatCount="indefinite"/>
-      </stop>
-      <animate attributeName="x1" values="{x1:.0f};{x1 + shift:.0f};{x1:.0f}" dur="{dur}" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="{x2:.0f};{x2 + shift:.0f};{x2:.0f}" dur="{dur}" repeatCount="indefinite"/>
-    </linearGradient>"""
-
-
-def render_hero_svg(theme_name: str) -> str:
-    t = THEMES[theme_name]
-    dot_cycle = f"{t['accent_strong']};{t['accent_violet']};{t['accent_rose']};{t['accent_cyan']};{t['accent_strong']}"
-    pill_lines = [
-        "Information Systems · UFMG · 7th Sem.",
-        "SAP ABAP Consultant · Seidor Brasil",
-        "AI Agents, Automation & Systems Engineering",
+def activity_stats(gh: dict[str, Any], waka: dict[str, Any] | None) -> list[tuple[str, str, str]]:
+    """Activity cards: (label, value, detail shown in parentheses)."""
+    stats = [
+        ("Contributions", fmt_num(gh["all_time_contributions"]), "all time"),
+        ("Streak", f"{gh['current_streak']}d", f"best {gh['longest_streak']}d"),
+        ("Issues / PRs", f"{gh['issues']} / {gh['pull_requests']}", ""),
     ]
-    pill_keytimes = [
-        "0;0.30;0.333;0.967;1",
-        "0;0.30;0.333;0.633;0.667;1",
-        "0;0.633;0.667;0.967;1",
-    ]
-    pill_vals = [
-        "1;1;0;0;1",
-        "0;0;1;1;0;0",
-        "0;0;1;1;0",
-    ]
-    pill_init = ["1", "0", "0"]
-    pill_texts = []
-    for i, msg in enumerate(pill_lines):
-        pill_texts.append(
-            f'<text x="422.5" y="72.5" text-anchor="middle" font-family="{SANS}" font-size="11.2" font-weight="500" fill="{t["text"]}" opacity="{pill_init[i]}">'
-            f'{html.escape(msg)}'
-            f'<animate attributeName="opacity" values="{pill_vals[i]}" keyTimes="{pill_keytimes[i]}" dur="12s" repeatCount="indefinite"/>'
-            f'</text>'
-        )
-
-    height = 86
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="{height}" viewBox="0 0 845 {height}" fill="none">
-  <defs>
-{flowing_grad_def(f"heroNameFlow_{theme_name}", theme_name, 250, 595, "7s")}
-{flowing_grad_def(f"heroPillFlow_{theme_name}", theme_name, 254, 590, "7s")}
-  </defs>
-
-  <text x="422.5" y="42" text-anchor="middle" font-family="{MONO}" font-size="45" font-weight="900" letter-spacing="-0.8" fill="url(#heroNameFlow_{theme_name})" stroke="url(#heroNameFlow_{theme_name})" stroke-width="2.0" paint-order="stroke">Ítalo Leal</text>
-
-  <rect x="254.5" y="56" width="336" height="25" rx="12.5" fill="{t["accent_soft"]}" stroke="url(#heroPillFlow_{theme_name})" stroke-width="1.2" stroke-opacity="0.72"/>
-  {"".join(pill_texts)}
-</svg>
-'''
+    if waka:
+        best = waka.get("best_day") or {}
+        stats += [
+            ("Tracked time", fmt_dur(waka["total_sec"]) if waka["total_sec"] else "-", waka["range_label"].lower()),
+            ("Daily average", fmt_dur(waka["daily_avg_sec"]) if waka["daily_avg_sec"] else "-", waka["daily_avg_label"]),
+            ("Best day", fmt_dur(best["total_seconds"]) if best.get("total_seconds") else "-", best.get("date") or ""),
+        ]
+    return stats
 
 
-def render_unified_readme_svg(
-    gh: dict[str, Any],
-    waka: dict[str, Any] | None,
-    theme_name: str,
-    platforms: list[dict[str, Any]] | None = None,
-) -> str:
-    t = THEMES[theme_name]
-    coding_langs: list[dict[str, Any]] = []
-    coding_total_sec = 0.0
-    if waka and waka.get("languages"):
-        coding_langs, coding_total_sec = filter_coding_languages(waka["languages"])
-    has_waka = bool(waka and coding_langs)
-
-    # Band 1 (Tech Stack 16x1 full-width): y = 18 .. 60 (svg at y=18, h=42)
-    # Band 2 (Pac-Man Graph, linear):      y = 84 .. 210 (svg at y=84, h=126)
-    # Band 3 (Activity+Pace | WakaTime | Commit schedule): y = off .. off + 214 (off = 218)
-    off = 218
-    height = off + 214
-
-    tech_stack_svg = load_tech_stack_inner(theme_name, y_pos=18)
-    pacman_svg = load_pacman_inner(theme_name, y_pos=84, weeks_1y=None)
-
-    # --- Band 3 Col 1: Activity + Pace (x = 26 .. 252, width = 226) ---
-    pace_cards_svg = ""
-    if has_waka and waka is not None:
-        w_oss = waka.get("operating_systems", [])[:1]
-        all_time_sec = float(w_oss[0].get("total_seconds") or 0) if w_oss else 0.0
-        all_time_lbl = fmt_dur(all_time_sec) if all_time_sec > 0 else waka["total_text"]
-        daily_avg_sec = float(waka.get("daily_avg_sec") or 0)
-        daily_avg_lbl = fmt_dur(daily_avg_sec) if daily_avg_sec > 0 else "—"
-        best_day = waka.get("best_day") or {}
-        best_sec = float(best_day.get("total_seconds") or 0)
-        best_lbl = fmt_dur(best_sec) if best_sec > 0 else "—"
-        best_date_lbl = best_day.get("date") or ""
-        pace_cards_svg = f"""
-  <rect x="143" y="{50 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="152" y="{65 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">All time</text>
-  <text x="152" y="{83 + off}" font-family="{MONO}" font-size="13" font-weight="700" fill="url(#dashPaceFlow_{theme_name})">{html.escape(all_time_lbl)}</text>
-
-  <rect x="143" y="{99 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="152" y="{114 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">Daily avg</text>
-  <text x="152" y="{132 + off}" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["text"]}">{html.escape(daily_avg_lbl)}</text>
-
-  <rect x="143" y="{148 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="152" y="{163 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">Best day</text>
-  <text x="244" y="{163 + off}" text-anchor="end" font-family="{MONO}" font-size="8.2" fill="{t["faint"]}">{html.escape(best_date_lbl)}</text>
-  <text x="152" y="{181 + off}" font-family="{MONO}" font-size="13" font-weight="700" fill="{t["text"]}">{html.escape(best_lbl)}</text>
-"""
-
-    # --- Band 3 Col 2: WakaTime Coding Languages (x = 278 .. 546, width = 268) ---
-    waka_col_svg = ""
-    if has_waka and waka is not None:
-        max_lang_sec = max((l["total_seconds"] for l in coding_langs), default=1.0)
-        langs_disp = coding_langs[:6]
-        step_y = 24 if len(langs_disp) <= 6 else 21
-        start_y = 65 + off if len(langs_disp) <= 6 else 63 + off
-        w_lang_rows = []
-        for i, item in enumerate(langs_disp):
-            ry = start_y + i * step_y
-            name = item["name"]
-            sec = item["total_seconds"]
-            dur = fmt_dur(sec)
-            pct = item["coding_pct"]
-            col = LANG_COLORS.get(name, t["accent"])
-            w_lang_rows.append(
-                f'<circle cx="281.5" cy="{ry - 3.2}" r="3.2" fill="{col}"/>'
-                f'<text x="290" y="{ry}" font-family="{SANS}" font-size="10.6" font-weight="500" fill="{t["text"]}">{html.escape(truncate(name, 12))}</text>'
-                f'<text x="410" y="{ry}" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">{html.escape(dur)}</text>'
-                + render_pill_bar(417, ry - 6.5, 90, sec / max_lang_sec, col, t["bar_muted"])
-                + f'<text x="546" y="{ry}" text-anchor="end" font-family="{MONO}" font-size="9.5" font-weight="600" fill="{t["subtext"]}">{pct:.1f}%</text>'
-            )
-        waka_col_svg = f"""
-  <text x="278" y="{30 + off}" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{t["text"]}">WakaTime</text>
-  <text x="546" y="{30 + off}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t["faint"]}">Coding languages</text>
-  <line x1="278" y1="{40 + off}" x2="546" y2="{40 + off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-  {"".join(w_lang_rows)}
-"""
-
-    # --- Band 3 Col 3: Commit Schedule (x = 572 .. 819, width = 247) ---
-    b_total = sum(gh["buckets"].values()) or 1
-    peak_bucket = max(gh["buckets"].items(), key=lambda kv: kv[1])[0]
-    b_max = max(gh["buckets"].values()) or 1
-    bucket_rows = []
-    dx = 546  # shifts icon center from 32 -> 578
-    period_specs = (
-        ("Morning", lambda cy, c: (
-            f'<path d="M{27 + dx} {cy + 2.5}h10M{29 + dx} {cy + 2.5}a3 3 0 0 1 6 0M{32 + dx} {cy - 3.5}v1.5M{28.5 + dx} {cy - 1.5}l1 1M{35.5 + dx} {cy - 1.5}l-1 1" '
-            f'stroke="{c}" stroke-width="1.2" stroke-linecap="round" fill="none"/>'
-        )),
-        ("Daytime", lambda cy, c: (
-            f'<circle cx="{32 + dx}" cy="{cy}" r="2.5" stroke="{c}" stroke-width="1.2" fill="none"/>'
-            f'<path d="M{32 + dx} {cy - 4.4}v1.0M{32 + dx} {cy + 3.4}v1.0M{27.6 + dx} {cy}h1.0M{35.4 + dx} {cy}h1.0M{28.9 + dx} {cy - 3.1}l.7.7M{34.4 + dx} {cy + 2.4}l.7.7M{35.1 + dx} {cy - 3.1}l-.7.7M{29.6 + dx} {cy + 2.4}l-.7.7" '
-            f'stroke="{c}" stroke-width="1.1" stroke-linecap="round"/>'
-        )),
-        ("Evening", lambda cy, c: (
-            f'<path d="M{27 + dx} {cy + 2}h10M{29 + dx} {cy + 2}a3 3 0 0 1 6 0M{32 + dx} {cy - 3.5}v1.5M{29.5 + dx} {cy - 1.5}l2.5 1.8 2.5-1.8" '
-            f'stroke="{c}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-        )),
-        ("Night", lambda cy, c: (
-            f'<path d="M{34.6 + dx} {cy + 1.8}A3.8 3.8 0 0 1 {30.2 + dx} {cy - 3.5}A3.6 3.6 0 1 0 {34.6 + dx} {cy + 1.8}Z" '
-            f'stroke="{c}" stroke-width="1.2" stroke-linejoin="round" fill="none"/>'
-        )),
-    )
-    for idx, (label, icon_fn) in enumerate(period_specs):
-        cnt = gh["buckets"][label]
-        pct = (cnt / b_total) * 100.0
-        ry = 66 + off + idx * 23
-        is_peak = label == peak_bucket
-        bar_col = t["accent"] if is_peak else t["subtext"]
-        lbl_col = t["text"] if is_peak else t["subtext"]
-        icon_col = t["accent"] if is_peak else t["muted"]
-        bucket_rows.append(
-            icon_fn(ry - 3.5, icon_col)
-            + f'<text x="588" y="{ry}" font-family="{SANS}" font-size="10.4" font-weight="500" fill="{lbl_col}">{label}</text>'
-            f'<text x="672" y="{ry}" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{t["muted"]}">{cnt}</text>'
-            + render_pill_bar(679, ry - 6.5, 96, cnt / b_max, bar_col, t["bar_muted"])
-            + f'<text x="819" y="{ry}" text-anchor="end" font-family="{MONO}" font-size="9.5" font-weight="600" fill="{bar_col if is_peak else t["muted"]}">{pct:.1f}%</text>'
-        )
-
-    wd_labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-    wd_counts = gh["mon_sun"]
-    wd_peak = max(range(7), key=lambda i: wd_counts[i])
-    wd_pills = []
-    for i, (lbl, cnt) in enumerate(zip(wd_labels, wd_counts)):
-        px = 572 + i * 35.9
-        is_p = i == wd_peak
-        fill = t["accent_soft"] if is_p else t["card"]
-        stroke = t["accent_border"] if is_p else t["border"]
-        tc = t["accent"] if is_p else t["text"]
-        wd_pills.append(
-            f'<rect x="{px:.1f}" y="{158 + off}" width="31.5" height="32" rx="6.5" fill="{fill}" stroke="{stroke}"/>'
-            f'<text x="{px + 15.75:.1f}" y="{171 + off}" text-anchor="middle" font-family="{SANS}" font-size="7.8" fill="{t["muted"]}">{lbl}</text>'
-            f'<text x="{px + 15.75:.1f}" y="{183.5 + off}" text-anchor="middle" font-family="{MONO}" font-size="9.2" font-weight="600" fill="{tc}">{cnt}</text>'
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="{height}" viewBox="0 0 845 {height}" fill="none">
-  <defs>
-{flowing_grad_def(f"dashContribFlow_{theme_name}", theme_name, 36, 120, "7s")}
-{flowing_grad_def(f"dashPaceFlow_{theme_name}", theme_name, 152, 245, "7s")}
-  </defs>
-
-  <!-- ONE Unified Homogeneous Outer Frame -->
-  <rect x="0.5" y="0.5" width="844" height="{height - 1}" rx="16" fill="{t["bg"]}" stroke="{t["border"]}"/>
-
-  <!-- Band 1: Tech Stack (16 AI/Data/Systems icons, full width) -->
-  {tech_stack_svg}
-
-  <!-- Band 2: Pac-Man Contribution Graph (Standard Linear Scale) -->
-  <line x1="26" y1="74" x2="819" y2="74" stroke="{t["border_soft"]}" stroke-width="1"/>
-  {pacman_svg}
-
-  <!-- Band 3: Activity (+Pace) | WakaTime | Commit Schedule -->
-  <line x1="26" y1="{off}" x2="819" y2="{off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-  <text x="26" y="{30 + off}" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{t["text"]}">Activity</text>
-  <text x="252" y="{30 + off}" text-anchor="end" font-family="{MONO}" font-size="8.8" fill="{t["faint"]}">★{gh["total_stars"]} · {gh["synced_date"]}</text>
-  <line x1="26" y1="{40 + off}" x2="252" y2="{40 + off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-
-  <rect x="26" y="{50 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="35" y="{65 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">Contributions</text>
-  <text x="35" y="{83 + off}" font-family="{MONO}" font-size="15" font-weight="700" fill="url(#dashContribFlow_{theme_name})">{fmt_num(gh["all_time_contributions"])}</text>
-
-  <rect x="26" y="{99 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="35" y="{114 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">Streak · Best</text>
-  <text x="35" y="{132 + off}" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{t["text"]}">{gh["current_streak"]}d <tspan font-size="10.5" font-weight="500" fill="{t["muted"]}">· {gh["longest_streak"]}d</tspan></text>
-
-  <rect x="26" y="{148 + off}" width="109" height="42" rx="9" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="35" y="{163 + off}" font-family="{SANS}" font-size="9.5" font-weight="500" fill="{t["muted"]}">PRs · Issues</text>
-  <text x="35" y="{181 + off}" font-family="{MONO}" font-size="13.5" font-weight="700" fill="{t["text"]}">{gh["pull_requests"]} <tspan font-size="11" font-weight="500" fill="{t["muted"]}">· {gh["issues"]}</tspan></text>
-
-  {pace_cards_svg}
-
-  <line x1="265" y1="{18 + off}" x2="265" y2="{194 + off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-
-  {waka_col_svg}
-
-  <line x1="559" y1="{18 + off}" x2="559" y2="{194 + off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-
-  <text x="572" y="{30 + off}" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{t["text"]}">Commit schedule</text>
-  <text x="819" y="{30 + off}" text-anchor="end" font-family="{MONO}" font-size="9" fill="{t["faint"]}">Peak: {peak_bucket}</text>
-  <line x1="572" y1="{40 + off}" x2="819" y2="{40 + off}" stroke="{t["border_soft"]}" stroke-width="1"/>
-  {"".join(bucket_rows)}
-  {"".join(wd_pills)}
-</svg>
-'''
+def render_unified_readme_svg(gh: dict[str, Any], waka: dict[str, Any] | None, theme_name: str) -> str:
+    langs = filter_coding_languages(waka["languages"])[0] if waka and waka.get("languages") else []
+    return render_card_svg(theme_name, activity_stats(gh, waka), langs, load_pacman_raw(theme_name), gh["weeks_1y"])
 
 
 def render_plain_profile_md(
@@ -1248,10 +807,6 @@ def render_plain_profile_md(
 ) -> str:
     days = gh.get("last_30") or []
     peak_day = max(days, key=lambda d: d["contributionCount"]) if days else {"date": "", "contributionCount": 0}
-    buckets_dict = gh.get("buckets") or {}
-    total_bucket = sum(buckets_dict.values()) or 1
-    bucket_windows = [("Morning", "06h–12h"), ("Daytime", "12h–18h"), ("Evening", "18h–24h"), ("Night", "00h–06h")]
-    wd_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
     lines = [
         "# Ítalo Leal (`@Lealwbs`)",
@@ -1291,18 +846,11 @@ def render_plain_profile_md(
         f"- **Commits (1y):** {gh['commits_1y']:,}",
         f"- **Current Streak / Longest Streak:** {gh['current_streak']}d / {gh['longest_streak']}d",
         f"- **Public Repositories:** {gh['public_repos']}",
-        f"- **Pull Requests / Issues:** {gh['pull_requests']} / {gh['issues']}",
+        f"- **Issues / Pull Requests:** {gh['issues']} / {gh['pull_requests']}",
         f"- **30d Daily Average:** {gh['avg_30d']:.1f}",
         f"- **Stars / Followers:** {gh['total_stars']} / {gh['followers']}",
         f"- **Last 30 Days:** {gh['total_30d']} total, {peak_day['contributionCount']} peak ({fmt_ddmm(peak_day['date'])}), {gh['active_30d']}/30 active days",
         "- **Top Repository Languages:** " + ", ".join(f"{l['name']} ({l['pct']:.0f}%)" for l in gh["top_gh_langs"]),
-        "",
-        "## Commit Schedule (BRT / UTC-3)",
-        "- **Time Buckets:** " + " | ".join(
-            f"{lbl} ({win}): {buckets_dict.get(lbl, 0)} ({(buckets_dict.get(lbl, 0) / total_bucket) * 100:.1f}%)"
-            for lbl, win in bucket_windows
-        ),
-        "- **Weekday Distribution:** " + " | ".join(f"{d}: {c}" for d, c in zip(wd_names, gh["mon_sun"])),
         "",
         "## Recently Committed Repositories",
     ]
@@ -1314,13 +862,12 @@ def render_plain_profile_md(
     if waka and waka.get("languages"):
         coding_langs, _ = filter_coding_languages(waka["languages"])
         lines.extend(["", "## WakaTime Telemetry"])
-        w_oss = waka.get("operating_systems") or []
-        all_time_sec = float(w_oss[0].get("total_seconds") or 0) if w_oss else 0.0
+        all_time_sec = float(waka.get("total_sec") or 0)
         all_time_lbl = fmt_dur(all_time_sec) if all_time_sec > 0 else (waka.get("total_text") or "")
         daily_avg_lbl = fmt_dur(float(waka.get("daily_avg_sec") or 0))
         bd = waka.get("best_day") or {}
         best_lbl = fmt_dur(float(bd.get("total_seconds") or 0))
-        lines.append(f"- **Pace:** All time: {all_time_lbl} | Daily avg: {daily_avg_lbl} | Best day: {best_lbl} ({bd.get('date') or ''})")
+        lines.append(f"- **Pace:** All time: {all_time_lbl} | Daily avg ({waka['daily_avg_label']}): {daily_avg_lbl} | Best day: {best_lbl} ({bd.get('date') or ''})")
         lines.append("- **Coding Languages:** " + ", ".join(f"{x['name']} ({fmt_dur(x['total_seconds'])}, {x['coding_pct']:.1f}%)" for x in coding_langs))
         if waka.get("editors"):
             lines.append("- **Editors & AI Tools:** " + ", ".join(f"{e['name']} ({fmt_dur(float(e.get('total_seconds') or 0))}, {float(e.get('percent') or 0):.1f}%)" for e in waka["editors"]))
@@ -1347,7 +894,7 @@ def render_llms_txt(
         "> Information Systems Undergraduate (7th Semester, UFMG, NSG 85.1/100), SAP ABAP Consultant at Seidor Brasil, President of Liga ISMART UFMG, Founder of Coletivo Voa Voa ENEM Prep, Harvard Aspire Leaders '25 Alumni, and Stanford LC Talent Network Member.",
         "",
         "## Primary Text Dossier",
-        "- [PROFILE.md](https://github.com/Lealwbs/Lealwbs/blob/main/PROFILE.md): Full machine-readable markdown telemetry (Overview, 33-tool Tech Stack, GitHub stats, Commit schedule, Recent repos, WakaTime, ML/Coding platforms, Chess & Brainly).",
+        "- [PROFILE.md](https://github.com/Lealwbs/Lealwbs/blob/main/PROFILE.md): Full machine-readable markdown telemetry (Overview, 33-tool Tech Stack, GitHub stats, Recent repos, WakaTime, ML/Coding platforms, Chess & Brainly).",
         "- [README.md](https://github.com/Lealwbs/Lealwbs/blob/main/README.md): Visual SVG GitHub profile dashboard.",
         "",
         "## Live Snapshot",
@@ -1373,7 +920,8 @@ def main() -> None:
             "range_label": "All time",
             "total_text": "247 hrs 3 mins",
             "timezone": "America/Sao_Paulo",
-            "daily_avg_text": "1 hr 48 mins",
+            "total_sec": 889380,
+            "daily_avg_label": "30d",
             "daily_avg_sec": 6480,
             "best_day": {"date": "16/10", "text": "6 hrs 32 mins", "total_seconds": 23520},
             "categories": [
@@ -1408,7 +956,7 @@ def main() -> None:
                 render_hero_svg(theme), encoding="utf-8"
             )
             (pathlib.Path("/tmp") / f"preview-v2-{theme}.svg").write_text(
-                render_unified_readme_svg(gh_metrics, waka_metrics, theme, platforms), encoding="utf-8"
+                render_unified_readme_svg(gh_metrics, waka_metrics, theme), encoding="utf-8"
             )
         (pathlib.Path("/tmp") / "preview-PROFILE.md").write_text(
             render_plain_profile_md(gh_metrics, waka_metrics, platforms), encoding="utf-8"
@@ -1421,7 +969,7 @@ def main() -> None:
             render_hero_svg(theme), encoding="utf-8"
         )
         (OUT_DIR / f"readme-{theme}.svg").write_text(
-            render_unified_readme_svg(gh_metrics, waka_metrics, theme, platforms), encoding="utf-8"
+            render_unified_readme_svg(gh_metrics, waka_metrics, theme), encoding="utf-8"
         )
 
     (ROOT / "PROFILE.md").write_text(
@@ -1434,6 +982,7 @@ def main() -> None:
     print(
         f"Generated Hero + Unified dashboard SVGs + PROFILE.md/llms.txt for {OWNER}: "
         f"{gh_metrics['all_time_contributions']} all-time contribs, "
+        f"streak {gh_metrics['current_streak']}d (best {gh_metrics['longest_streak']}d), "
         f"waka={'yes' if waka_metrics else 'no'}, platforms={len(platforms)}."
     )
 
