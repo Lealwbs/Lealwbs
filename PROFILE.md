@@ -2,7 +2,7 @@
 
 > Machine-readable plain-text mirror of the live GitHub Profile (`README.md`). Auto-synced by GitHub Actions.
 
-- **Synced:** 25/12/2026
+- **Synced:** 26/12/2026
 - **Taglines:** Information Systems · UFMG | SAP ABAP Consultant · Seidor Brasil | AI Agents, Automation & Systems Engineering
 - **Location:** Contagem / Belo Horizonte, MG, Brazil
 
@@ -31,19 +31,15 @@
 - **Systems, Web/Mobile & Enterprise:** C, C++, Java, JavaScript, TypeScript, Tailwind CSS, React, Next.js, Expo, Vercel, Node.js, Render, Git, RISC-V, ABAP, SAP
 
 ## GitHub Activity
-- **All-Time Contributions:** 1,784
-- **Commits (1y):** 1,265
-- **Current Streak / Longest Streak:** 8d / 30d
+- **All-Time Contributions:** 1,801
+- **Commits (1y):** 1,282
+- **Current Streak / Longest Streak:** 10d / 30d
 - **Public Repositories:** 25
-- **Pull Requests / Issues:** 103 / 67
-- **30d Daily Average:** 9.8
+- **Issues / Pull Requests:** 67 / 105
+- **30d Daily Average:** 10.0
 - **Stars / Followers:** 9 / 28
-- **Last 30 Days:** 294 total, 35 peak (01/12), 28/30 active days
+- **Last 30 Days:** 300 total, 35 peak (01/12), 29/30 active days
 - **Top Repository Languages:** Python (78%), C (7%), Jupyter Notebook (4%), HTML (3%)
-
-## Commit Schedule (BRT / UTC-3)
-- **Time Buckets:** Morning (06h–12h): 113 (10.4%) | Daytime (12h–18h): 365 (33.6%) | Evening (18h–24h): 461 (42.5%) | Night (00h–06h): 146 (13.5%)
-- **Weekday Distribution:** Mon: 232 | Tue: 241 | Wed: 143 | Thu: 258 | Fri: 234 | Sat: 154 | Sun: 49
 
 ## Recently Committed Repositories
 - **kinorank** (Jupyter Notebook | ★2, 01/12): Recomendação de filmes hibrida com ALS, FAISS, Ligh…
@@ -51,7 +47,7 @@
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 491h 58m | Daily avg: 2h 52m | Best day: 10h 51m (09/12)
+- **Pace:** All time: 491h 58m | Daily avg (all time): 2h 52m | Best day: 10h 51m (09/12)
 - **Coding Languages:** Python (33h 52m, 28.8%), C (27h 6m, 23.1%), ABAP (19h 30m, 16.6%), JavaScript (17h 46m, 15.1%), TypeScript (8h 29m, 7.2%), Java (3h 17m, 2.8%), HTML (1h 53m, 1.6%)
 - **Editors & AI Tools:** Antigravity IDE (134h 44m, 39.2%), Codex Vscode (72h 44m, 21.1%), VS Code (62h 59m, 18.3%), Antigravity Desktop (37h, 10.8%), Antigravity (15h 8m, 4.4%), Claude Code (10h 57m, 3.2%), Copilot CLI (10h 26m, 3.0%)
 
@@ -60,4 +56,5 @@
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
 - **LeetCode (`@italoleallanasantos`):** 132 solved | 42d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
+- **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
