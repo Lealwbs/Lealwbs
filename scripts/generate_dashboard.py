@@ -5,6 +5,7 @@ PROFILE.md and llms.txt. The drawing itself (stack, Pac-Man, Activity, WakaTime 
 from __future__ import annotations
 
 import datetime as dt
+import http.client
 import json
 import os
 import pathlib
@@ -120,6 +121,11 @@ def graphql_request(query: str, variables: dict[str, Any], token: str) -> dict[s
                 time.sleep(2 * (attempt + 1))
                 continue
             raise
+        except (http.client.HTTPException, urllib.error.URLError, ConnectionError, TimeoutError, json.JSONDecodeError) as e:
+            # Response cut off or connection dropped halfway: transient, so try again.
+            last_err = e
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
     else:
         assert last_err is not None
         raise last_err
@@ -465,7 +471,7 @@ def _fetch_waka_stats(slug: str, headers: dict[str, str]) -> dict[str, Any] | No
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode("utf-8")).get("data", {})
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+    except (http.client.HTTPException, urllib.error.URLError, ConnectionError, TimeoutError, json.JSONDecodeError):
         return None
 
 
