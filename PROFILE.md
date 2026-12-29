@@ -47,9 +47,9 @@
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 501h 4m | Daily avg (30d): 7h 8m | Best day: 10h 51m (09/12)
-- **Coding Languages:** Python (33h 52m, 28.8%), C (27h 6m, 23.1%), ABAP (19h 30m, 16.6%), JavaScript (17h 46m, 15.1%), TypeScript (8h 29m, 7.2%), Java (3h 17m, 2.8%), HTML (1h 53m, 1.6%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 39.1%), Codex Vscode (72h 53m, 21.2%), VS Code (62h 59m, 18.3%), Antigravity Desktop (37h 1m, 10.7%), Antigravity (15h 21m, 4.5%), Claude Code (10h 57m, 3.2%), Copilot CLI (10h 26m, 3.0%)
+- **Pace:** All time: 506h 50m | Daily avg (30d): 7h 17m | Best day: 10h 51m (09/12)
+- **Coding Languages:** Python (33h 52m, 28.7%), C (27h 6m, 23.0%), ABAP (19h 55m, 16.9%), JavaScript (17h 46m, 15.1%), TypeScript (8h 29m, 7.2%), Java (3h 17m, 2.8%), HTML (1h 53m, 1.6%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 38.9%), Codex Vscode (74h 36m, 21.6%), VS Code (62h 59m, 18.2%), Antigravity Desktop (37h 1m, 10.7%), Antigravity (15h 21m, 4.4%), Claude Code (10h 57m, 3.2%), Copilot CLI (10h 26m, 3.0%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
