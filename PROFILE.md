@@ -47,13 +47,14 @@
 - **financ** (HTML, 23/11): Trabalho 1 - Simulador de Amortização (SAC e Tabela…
 
 ## WakaTime Telemetry
-- **Pace:** All time: 506h 50m | Daily avg (30d): 7h 17m | Best day: 10h 51m (09/12)
-- **Coding Languages:** Python (33h 52m, 28.7%), C (27h 6m, 23.0%), ABAP (19h 55m, 16.9%), JavaScript (17h 46m, 15.1%), TypeScript (8h 29m, 7.2%), Java (3h 17m, 2.8%), HTML (1h 53m, 1.6%)
-- **Editors & AI Tools:** Antigravity IDE (134h 44m, 38.9%), Codex Vscode (74h 36m, 21.6%), VS Code (62h 59m, 18.2%), Antigravity Desktop (37h 1m, 10.7%), Antigravity (15h 21m, 4.4%), Claude Code (10h 57m, 3.2%), Copilot CLI (10h 26m, 3.0%)
+- **Pace:** All time: 517h 7m | Daily avg (30d): 7h 33m | Best day: 10h 51m (09/12)
+- **Coding Languages:** Python (33h 52m, 28.4%), C (27h 6m, 22.7%), ABAP (21h 13m, 17.8%), JavaScript (17h 46m, 14.9%), TypeScript (8h 29m, 7.1%), Java (3h 17m, 2.8%), HTML (1h 53m, 1.6%)
+- **Editors & AI Tools:** Antigravity IDE (134h 44m, 38.2%), Codex Vscode (81h 2m, 23.0%), VS Code (62h 59m, 17.9%), Antigravity Desktop (37h 1m, 10.5%), Antigravity (15h 21m, 4.4%), Claude Code (11h 1m, 3.1%), Copilot CLI (10h 26m, 3.0%)
 
 ## External Platforms
 - **Hugging Face (`@Lealwbs`):** 3 artifacts | 0 likes (1 models · 1 datasets · 1 spaces)
 - **Kaggle (`@lealwbs`):** 1 published (0 notebooks · 1 datasets)
 - **LeetCode (`@italoleallanasantos`):** 132 solved | 39d active (108E · 21M · 3H)
 - **Chess.com (`@lealz`):** 1,612 Rapid | Tactics 2,078 (Bullet 1337 · Blitz 1190 · 995g)
+- **Lichess (`@Lealz`):** 1,920 Bullet | 2,426 games (Rapid 1775 · Blitz 1603)
 - **Brainly (`@Leallana`):** 1,007 answers | 65,036 pts (194 best · 8.1k thanks · 866 Math)
